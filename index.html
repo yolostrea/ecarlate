@@ -72,24 +72,32 @@ body.ing.touch #mdash{display:block}
 </div>
 <button id="mdash" type="button">DASH</button>
 <style>
-#dbg{position:fixed;left:12px;top:12px;bottom:12px;width:min(350px,calc(100vw - 24px));z-index:6;display:none;flex-direction:column;background:rgba(7,4,10,.95);border:1px solid var(--red);box-shadow:0 0 50px rgba(255,35,64,.25);font-size:13px;font-weight:700;backdrop-filter:blur(6px)}
-#dbg.on{display:flex}
-#dbg header{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid rgba(255,35,64,.4)}
-#dbg header b{font:900 16px Unbounded,sans-serif;color:var(--red)}#dst{flex:1;color:var(--dim);font-size:12px}
-#dbg nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 12px;border-bottom:1px solid rgba(255,35,64,.25)}
-.tb{background:none;border:1px solid rgba(246,241,238,.18);color:var(--dim);font:700 12px 'Chakra Petch',sans-serif;padding:6px 9px;min-height:32px}
-.tb.on{color:var(--bg);background:var(--ink);border-color:var(--ink)}
-#dbg .bd{flex:1;overflow:auto;padding:12px;overscroll-behavior:contain}
+#dbg{position:fixed;left:12px;top:12px;bottom:12px;width:min(380px,calc(100vw - 24px));z-index:6;display:none;flex-direction:column;background:rgba(7,4,10,.96);border:1px solid var(--red);box-shadow:0 0 50px rgba(255,35,64,.25);font-size:13px;font-weight:700;backdrop-filter:blur(6px)}
+#dbg.on{display:flex}#dbg.min{bottom:auto}#dbg.min>:not(header){display:none}
+#dbg header{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid rgba(255,35,64,.4)}
+#dbg header b{font:900 15px Unbounded,sans-serif;color:var(--red)}#dst{flex:1;color:var(--dim);font-size:11px;line-height:1.2}
+#dbg header .db{min-height:30px;padding:2px 10px}
+.qk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px 10px;border-bottom:1px solid rgba(255,35,64,.25)}
+.qk .db{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:4px 2px;font-size:10px;line-height:1.1;text-align:center}.qk .db i{font-size:15px}
+#dbg nav{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(255,35,64,.25)}
+.tb{background:none;border:0;border-bottom:2px solid transparent;color:var(--dim);font:700 12px 'Chakra Petch',sans-serif;padding:8px 2px;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:3px}.tb i{font-size:15px}
+.tb.on{color:var(--ink);border-bottom-color:var(--red)}
+#dbg .bd{flex:1;overflow:auto;padding:10px 12px 14px;overscroll-behavior:contain}
 #dbg section{display:none}#dbg section.on{display:block}
 #dbg h4{margin:14px 0 6px;font:800 11px Unbounded,sans-serif;color:var(--red)}#dbg h4:first-child{margin-top:0}
 .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .db{min-height:36px;background:rgba(246,241,238,.04);border:1px solid rgba(246,241,238,.2);color:var(--ink);font:700 13px 'Chakra Petch',sans-serif;padding:6px 9px;text-align:left;transition:border-color .12s,background .12s}
 .db:hover{border-color:var(--red)}.db.on{background:var(--red);color:var(--bg);border-color:var(--red)}
-.db.big{grid-column:1/-1;background:var(--red);color:var(--bg);text-align:center;font:900 14px Unbounded,sans-serif;min-height:44px}.db.big:hover{background:var(--ink)}
-.db.x{margin-left:auto;min-height:30px;padding:2px 10px}
-.ln,.sl{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--dim)}
-.ln input{width:70px;font:inherit;font-size:16px;color:var(--ink);background:none;border:1px solid rgba(246,241,238,.3);padding:6px}
-.sl input{flex:1;accent-color:var(--red)}.sl output{min-width:44px;text-align:right;color:var(--ink)}
+.db.big{grid-column:1/-1;width:100%;margin-top:10px;background:var(--red);color:var(--bg);text-align:center;font:900 14px Unbounded,sans-serif;min-height:46px}.db.big:hover{background:var(--ink)}.db.big.wait{background:none;color:var(--red);border:1px dashed var(--red)}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.sc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;min-height:58px;background:rgba(246,241,238,.04);border:1px solid rgba(246,241,238,.18);color:var(--ink);font:700 11px 'Chakra Petch',sans-serif;line-height:1.1;text-align:center}
+.sc i{font-size:17px;color:var(--red)}.sc:hover{border-color:var(--red)}.sc.on{border-color:var(--ink);background:rgba(255,35,64,.28)}.sc.on i{color:var(--ink)}
+.sc.bs{border-color:rgba(255,35,64,.45)}
+.seg{display:flex;border:1px solid rgba(246,241,238,.22)}.seg button{flex:1;min-height:36px;background:none;border:0;border-right:1px solid rgba(246,241,238,.14);color:var(--dim);font:700 12px 'Chakra Petch',sans-serif;padding:4px 2px}.seg button:last-child{border-right:0}.seg button.on{background:var(--ink);color:var(--bg)}
+.hint{color:var(--dim);font-weight:500;font-size:12px;margin:6px 0 0}
+.wv{display:grid;grid-template-columns:40px 1fr 40px auto;gap:6px}.wv input{min-width:0;font:inherit;font-size:16px;text-align:center;color:var(--ink);background:none;border:1px solid rgba(246,241,238,.3)}
+#dq{width:100%;margin:8px 0;font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid rgba(246,241,238,.3);padding:8px}
+.sl{display:flex;align-items:center;gap:8px;margin-top:8px;color:var(--dim)}.sl input{flex:1;accent-color:var(--red)}.sl output{min-width:44px;text-align:right;color:var(--ink)}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) 32px 40px 32px 44px;gap:4px;align-items:center;padding:3px 0;border-bottom:1px solid rgba(246,241,238,.06)}
 .pr .pd{grid-column:1/-1;color:var(--dim);font-weight:500;font-size:12px;margin:-2px 0 2px}
 .db.ev .ds{display:block;font-style:normal;font-weight:500;font-size:12px;opacity:.9;margin:2px 0}
@@ -371,6 +379,7 @@ cv.addEventListener('pointermove',e=>{
   if(e.pointerId===joy.id){joy.x=e.clientX;joy.y=e.clientY}
 });
 cv.addEventListener('pointerdown',e=>{
+  if(DB.where==='click'&&$('dbg').classList.contains('on')&&(st==='play'||st==='pause')){const z=Z*(1+zp);admSpawn(DB.sel,DB.n,'click',(e.clientX-W/2)/z+cam.x,(e.clientY-H/2)/z+cam.y);e.preventDefault();e.stopImmediatePropagation();return}
   if(e.pointerType!=='mouse'){if(!touchMode)setTouch(true);if(st!=='play')return;
     if(e.clientX<W*.55&&joy.id===null){joy.id=e.pointerId;joy.ox=joy.x=e.clientX;joy.oy=joy.y=e.clientY}else dash()}
   else{mx=e.clientX;my=e.clientY;mouseUsed=true;if(st==='play'&&e.button===2)dash()}
@@ -953,7 +962,6 @@ $('trec').textContent=best?'Record : '+fmt(best):'';
 /* ---------- ADMIN ---------- */
 const DB={lvlock:false,wavelock:false,god:false,spawn:1,speed:1,frozen:false,bloom:!!PF.opt.bloom,info:false,music:-1,tab:'partie'};
 let fps=0,fpsN=0,fpsT=0;
-const ETN={dard:'Dards',essaim:'Essaims',brute:'Brutes',tireur:'Tireurs',lance:'Lances',kamikaze:'Kamikazes',spectre:'Spectres',sentinelle:'Sentinelles',gardien:'Gardiens',nid:'Nids',sniper:'Snipers'};
 function rebuild(){
   const ratio=P.hp/P.mhp,lv=TK;S=baseS();P.mhp=100;(CLM[runCls]||CLM.pilote).mod();TK={};
   for(const u of UP){const n=lv[u.id]||0;for(let i=0;i<n;i++)u.f();if(n)TK[u.id]=n}
@@ -961,17 +969,25 @@ function rebuild(){
   hudPowers();P.hp=Math.max(1,P.mhp*ratio);if(!S.shield&&!EV.e_blood)P.sh=false;
   LZ=LZ.filter(z=>!(z.perm&&!z.grid&&!EV.e_anni)&&!(z.grid&&!EV.e_grid));if(!EV.e_sing)HO=HO.filter(h=>!h.perm);
 }
-function spawnNear(t,n){for(let i=0;i<n;i++){const a=R()*TAU,d=rnd(230,340);MK.push({x:cl(P.x+Math.cos(a)*d,40,WW-40),y:cl(P.y+Math.sin(a)*d,40,WH-40),type:t,t:.5,m:.5})}}
 const noBoss=()=>{E=E.filter(x=>x.type!=='boss');MK=MK.filter(m=>m.type!=='boss');boss=null};
+const BKI={mono:'monument',hydre:'dragon',tisse:'spider',reine:'crown',neant:'circle-half-stroke'};
+function admSpawn(sel,n,where,x0,y0){const[type,bk]=sel.split(':'),big=type==='boss';if(big)n=Math.min(n,10);
+  for(let i=0;i<n;i++){let x,y;if(where==='click'){const a=R()*TAU,d=n>1?rnd(10,30+n*5):0;x=x0+Math.cos(a)*d;y=y0+Math.sin(a)*d}else if(where==='rand'){x=rnd(80,WW-80);y=rnd(80,WH-80)}else{const a=R()*TAU,d=rnd(230,340)+(big?140:0);x=P.x+Math.cos(a)*d;y=P.y+Math.sin(a)*d}
+    MK.push({x:cl(x,40,WW-40),y:cl(y,40,WH-40),type,bk,el:DB.el&&!big,t:big?.9:.35,m:big?.9:.35})}
+  if(big){sfx('boss');banner(BOSSK[bk].n,n>1?'× '+n:'')}}
 const ACT={
   restart:()=>start(),
   pause:()=>{if(st==='play')pause(true);else if(st==='pause')pause(false)},
   kill:()=>{for(const e of[...E])if(!e.dead)kill(e)},
   clear:()=>{EB=[]},
   marks:()=>{MK=[]},
-  boss:()=>spawnBossMark(),
+  go:()=>{if(DB.where==='click')return;admSpawn(DB.sel,DB.n,DB.where)},
+  allboss:()=>{for(const k of BKO)admSpawn('boss:'+k,1,DB.where==='rand'?'rand':'near');banner('LES 5 BOSS','Bonne chance')},
+  horde:()=>{const T=Object.keys(ENN);for(let i=0;i<40;i++)admSpawn(T[R()*T.length|0],1,DB.where==='rand'?'rand':'near')},
+  xprain:()=>{for(let i=0;i<60;i++){const a=R()*TAU,d=rnd(40,260);SH.push({x:P.x+Math.cos(a)*d,y:P.y+Math.sin(a)*d,vx:0,vy:0,v:2,t:R()*6})}},
   next:()=>{noBoss();waveT=WAVE_T},
-  wave:()=>{if(st==='title'||st==='over')return;const n=cl(parseInt($('dw').value)||1,1,99);noBoss();EB=[];wave=n-1;waveT=WAVE_T},
+  'w-':()=>{$('dw').value=Math.max(1,(+$('dw').value||1)-1)},'w+':()=>{$('dw').value=Math.min(99,(+$('dw').value||1)+1)},
+  wave:()=>{const n=cl(parseInt($('dw').value)||1,1,99);noBoss();EB=[];wave=n-1;waveT=WAVE_T},
   heal:()=>{P.hp=P.mhp},
   hp100:()=>{P.mhp+=100;P.hp=P.mhp},
   dash:()=>{P.dcd=0},
@@ -994,57 +1010,80 @@ const ACT={
   wavelock:()=>{DB.wavelock=!DB.wavelock},
   frozen:()=>{DB.frozen=!DB.frozen},
   nospawn:()=>{DB.spawn=DB.spawn?0:1;$('dsp').value=DB.spawn;$('dspo').textContent='×'+DB.spawn},
+  elite:()=>{DB.el=!DB.el},
   bloom:()=>{DB.bloom=!DB.bloom},
   info:()=>{DB.info=!DB.info},
-  close:()=>{$('dbg').classList.remove('on')}
+  min:()=>{$('dbg').classList.toggle('min')},
+  close:()=>{$('dbg').classList.remove('on','min')}
 };
-const FREE=['pts','lvlock','wavelock','restart','close','god','frozen','nospawn','bloom','info','pause'];
+const FREE=['pts','lvlock','wavelock','restart','close','min','god','frozen','nospawn','elite','bloom','info','pause','w-','w+'];
 const btn=(a,t,c='')=>`<button class="db ${c}" type="button" data-a="${a}">${t}</button>`;
-const TABS=[['partie','Partie'],['joueur','Joueur'],['pouv','Pouvoirs'],['evo','Évolutions'],['mega','Méga'],['monde','Monde'],['debug','Debug']];
-$('dbg').innerHTML=`<header><b>ADMIN</b><span id="dst"></span>${btn('close','✕','x')}</header>
-<nav>${TABS.map(([k,t])=>`<button type="button" class="tb" data-tab="${k}">${t}</button>`).join('')}</nav>
+const fi=n=>`<i class="fa-solid fa-${n}"></i>`;
+const TABS=[['spawn','Apparitions','ghost'],['partie','Partie','flag'],['pouv','Pouvoirs','bolt'],['regl','Réglages','sliders']];
+const QK=[['god','Invincible','shield-heart','tg'],['frozen','Geler ennemis','snowflake','tg'],['lvlock','Geler niveaux','lock','tg'],['wavelock','Geler vague','hourglass-half','tg'],['nospawn','Zéro vague','ban','tg'],['heal','Soin','heart-pulse',''],['kill','Tuer tout','skull',''],['clear','Effacer balles','eraser',''],['pause','Pause','pause',''],['restart','Relancer','rotate-right','']];
+const segB=(id,k,v,t)=>`<button type="button" data-${k}="${v}">${t}</button>`;
+$('dbg').innerHTML=`<header><b>ADMIN</b><span id="dst"></span>${btn('min',fi('window-minimize'))}${btn('close',fi('xmark'))}</header>
+<div class="qk">${QK.map(([a,t,i,c])=>btn(a,fi(i)+t,c)).join('')}</div>
+<nav>${TABS.map(([k,t,i])=>`<button type="button" class="tb" data-tab="${k}">${fi(i)}${t}</button>`).join('')}</nav>
 <div class="bd">
-<section data-p="partie"><div class="g">${btn('restart','RELANCER LA PARTIE','big')}${btn('pause','Pause / reprendre')}${btn('kill','Tuer tous les ennemis')}${btn('clear','Effacer les balles')}${btn('marks','Annuler les apparitions')}${btn('boss','Invoquer le Monolithe')}${btn('next','Vague suivante')}${btn('wavelock','Geler la vague','tg')}</div>
-<label class="ln">Aller à la vague <input id="dw" type="number" min="1" max="99" value="4">${btn('wave','Aller')}</label></section>
-<section data-p="joueur"><h4>Survie</h4><div class="g">${btn('god','Invincible','tg')}${btn('heal','Soin complet')}${btn('hp100','+100 PV max')}${btn('shield','Bouclier actif')}${btn('dash','Recharger le dash')}</div>
-<h4>Progression</h4><div class="g">${btn('lvlock','Geler les niveaux','tg')}${btn('xp','Remplir l’XP')}${btn('lv1','+1 niveau')}${btn('lv5','+5 niveaux')}${btn('score','+10 000 score')}${btn('combo','+50 combo')}${btn('pts','+1 000 fragments')}</div></section>
-<section data-p="pouv"><div class="g">${btn('maxall','Tout au max')}${btn('none','Tout retirer')}${btn('rand','Aléatoire')}</div><h4>Niveau par pouvoir</h4><div id="dpl"></div></section>
-<section data-p="evo"><div class="g">${btn('evoall','Toutes + pouvoirs max')}${btn('evonone','Aucune')}</div><label class="ln">Filtrer <input id="dfe" type="text" placeholder="nom ou pouvoir" style="width:auto;flex:1"></label><h4>${EVO.length} évolutions · clique pour activer ou couper</h4><div id="del"></div></section>
-<section data-p="mega"><div class="g">${btn('megall','Toutes les méga')}${btn('meganone','Aucune')}</div><label class="ln">Filtrer <input id="dfm" type="text" placeholder="nom ou évolution" style="width:auto;flex:1"></label><h4>${MEGA.length} méga-évolutions</h4><div id="dml"></div></section>
-<section data-p="monde"><h4>Faire apparaître près de toi</h4><div class="g">${Object.keys(ETN).map(t=>btn('sp:'+t,'+ '+(t==='essaim'?12:5)+' '+ETN[t])).join('')}${btn('boss','+ Monolithe')}</div>
-<h4>Règles</h4><div class="g">${btn('frozen','Geler les ennemis','tg')}${btn('nospawn','Couper les apparitions','tg')}</div>
+<section data-p="spawn"><h4>1 · Quoi</h4><div class="sg">${Object.keys(ENN).map(t=>`<button type="button" class="sc" data-s="${t}">${fi(ENN[t][2])}${ENN[t][0]}</button>`).join('')}</div>
+<div class="sg" style="margin-top:5px;grid-template-columns:repeat(5,minmax(0,1fr))">${BKO.map(k=>`<button type="button" class="sc bs" data-s="boss:${k}">${fi(BKI[k])}${BOSSK[k].n.split(' ')[0]}</button>`).join('')}</div>
+<h4>2 · Combien</h4><div class="seg" id="dsn">${[1,3,5,10,25,50].map(n=>segB('','n',n,n)).join('')}</div>
+<h4>3 · Où</h4><div class="seg" id="dsw">${segB('','w','near','Autour de moi')}${segB('','w','rand','Au hasard')}${segB('','w','click','Je clique')}</div>
+<p class="hint" id="dwh"></p>
+<div class="g" style="margin-top:8px">${btn('elite','Élites (PV ×3)','tg')}${btn('marks','Annuler en cours')}</div>
+<button class="db big" type="button" data-a="go" id="dgo">FAIRE APPARAÎTRE</button>
+<h4>Raccourcis</h4><div class="g">${btn('allboss',fi('skull')+' Les 5 boss')}${btn('horde',fi('users')+' Horde de 40')}${btn('xprain',fi('gem')+' Pluie d’XP')}${btn('next',fi('forward')+' Vague suivante')}</div></section>
+<section data-p="partie"><h4>Vague</h4><div class="wv">${btn('w-','−','s')}<input id="dw" type="number" min="1" max="99" value="4">${btn('w+','+','s')}${btn('wave','Aller')}</div>
+<div class="g" style="margin-top:6px">${btn('next','Vague suivante')}${btn('pause','Pause / reprendre')}</div>
+<h4>Joueur</h4><div class="g">${btn('hp100','+100 PV max')}${btn('shield','Bouclier')}${btn('dash','Recharger le dash')}${btn('heal','Soin complet')}</div>
+<h4>Progression</h4><div class="g">${btn('xp','Remplir l’XP')}${btn('lv1','+1 niveau')}${btn('lv5','+5 niveaux')}${btn('score','+10 000 score')}${btn('combo','+50 combo')}${btn('pts','+1 000 fragments')}</div></section>
+<section data-p="pouv"><div class="seg" id="dpk">${segB('','k','p','Pouvoirs '+UP.length)}${segB('','k','e','Évolutions '+EVO.length)}${segB('','k','m','Méga '+MEGA.length)}</div>
+<input id="dq" type="search" placeholder="Rechercher un nom, un effet…"><div class="g" id="dpa"></div><div id="dpl"></div></section>
+<section data-p="regl"><label class="sl">Vitesse du jeu <input id="dsd" type="range" min="0" max="2" step=".05" value="1"><output id="dsdo">×1</output></label>
+<div class="seg" style="margin-top:6px">${[.25,.5,1,2].map(v=>segB('','sp',v,'×'+v)).join('')}</div>
 <label class="sl">Apparitions <input id="dsp" type="range" min="0" max="5" step=".25" value="1"><output id="dspo">×1</output></label>
-<label class="sl">Vitesse du jeu <input id="dsd" type="range" min="0" max="2" step=".05" value="1"><output id="dsdo">×1</output></label></section>
-<section data-p="debug"><div class="g">${btn('info','Hitbox visibles','tg')}${btn('bloom','Lueur (bloom)','tg')}</div>
-<label class="sl">Intensité musique <input id="dmu" type="range" min="-1" max="4" step="1" value="-1"><output id="dmuo">auto</output></label><div id="dinfo" class="inf"></div></section>
+<label class="sl">Intensité musique <input id="dmu" type="range" min="-1" max="4" step="1" value="-1"><output id="dmuo">auto</output></label>
+<h4>Affichage</h4><div class="g">${btn('info','Hitbox visibles','tg')}${btn('bloom','Lueur (bloom)','tg')}</div><div id="dinfo" class="inf"></div></section>
 </div>`;
+Object.assign(DB,{tab:'spawn',sel:'dard',n:5,where:'near',el:false,pk:'p'});
 function dbgTabs(){document.querySelectorAll('#dbg .tb').forEach(b=>b.classList.toggle('on',b.dataset.tab===DB.tab));document.querySelectorAll('#dbg section').forEach(x=>x.classList.toggle('on',x.dataset.p===DB.tab));dbgStats()}
 function dbgList(){
   if(!$('dbg').classList.contains('on'))return;
-  $('dpl').innerHTML=UP.map(u=>{const n=TK[u.id]||0;return`<div class="pr${n>=u.max?' mx':''}"><span>${ic(u.id,'sm')} ${u.n}</span>${btn('lv:'+u.id+':-1','−','s')}<b>${n}/${u.max}</b>${btn('lv:'+u.id+':1','+','s')}${btn('lv:'+u.id+':max','max','s')}<small class="pd">${u.d}</small></div>`}).join('');
-  const fe=($('dfe').value||'').toLowerCase(),fm=($('dfm').value||'').toLowerCase();
-  $('dml').innerHTML=MEGA.filter(m=>!fm||(m.n+' '+SDS(m)+' '+m.req2.map(r=>EVN[r].n).join(' ')).toLowerCase().includes(fm)).map(m=>`<button type="button" class="db ev${EV[m.id]?' on':''}" data-a="ev:${m.id}"><b>${ic('mega','sm mg')} ${m.n}</b><em class="ds">${SDS(m)}</em><small>${m.req2.map(r=>EVN[r].n).join(' + ')}</small></button>`).join('');
-  $('del').innerHTML=EVO.filter(v=>!fe||(v.n+' '+SDS(v)+' '+v.req.map(r=>UPN[r]).join(' ')).toLowerCase().includes(fe)).map(v=>`<button type="button" class="db ev${EV[v.id]?' on':''}" data-a="ev:${v.id}"><b>${v.n}</b><em class="ds">${SDS(v)}</em><small>${v.req.map(r=>ic(r,'sm')+' '+UPN[r]).join(' + ')}</small></button>`).join('');
-  const on={lvlock:DB.lvlock,wavelock:DB.wavelock,god:DB.god,frozen:DB.frozen,nospawn:DB.spawn===0,bloom:DB.bloom,info:DB.info};
+  document.querySelectorAll('#dbg [data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===DB.sel));
+  document.querySelectorAll('#dbg [data-n]').forEach(b=>b.classList.toggle('on',+b.dataset.n===DB.n));
+  document.querySelectorAll('#dbg [data-w]').forEach(b=>b.classList.toggle('on',b.dataset.w===DB.where));
+  document.querySelectorAll('#dbg [data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===DB.pk));
+  document.querySelectorAll('#dbg [data-sp]').forEach(b=>b.classList.toggle('on',+b.dataset.sp===DB.speed));
+  const[type,bk]=DB.sel.split(':'),nm=type==='boss'?BOSSK[bk].n:ENN[type][0],nb=type==='boss'?Math.min(DB.n,10):DB.n,go=$('dgo');
+  go.classList.toggle('wait',DB.where==='click');go.textContent=DB.where==='click'?'CLIQUE SUR LA CARTE':'FAIRE APPARAÎTRE '+nb+' × '+nm.toUpperCase();
+  $('dwh').textContent=DB.where==='click'?'Chaque clic sur l’arène fait apparaître '+nb+' × '+nm+'. Sur téléphone, réduis le panneau (bouton –) pour toucher la carte.':type==='boss'?'Boss : 10 au maximum à la fois.':'';
+  const q=($('dq').value||'').toLowerCase(),has=s=>!q||s.toLowerCase().includes(q);
+  $('dpa').innerHTML=DB.pk==='p'?btn('maxall','Tout au max')+btn('none','Tout retirer')+btn('rand','Aléatoire'):DB.pk==='e'?btn('evoall','Toutes (+ pouvoirs max)')+btn('evonone','Aucune'):btn('megall','Toutes les méga')+btn('meganone','Aucune');
+  $('dpl').innerHTML=DB.pk==='p'?UP.filter(u=>has(u.n+' '+u.d)).map(u=>{const n=TK[u.id]||0;return`<div class="pr${n>=u.max?' mx':''}"><span>${ic(u.id,'sm')} ${u.n}</span>${btn('lv:'+u.id+':-1','−','s')}<b>${n}/${u.max}</b>${btn('lv:'+u.id+':1','+','s')}${btn('lv:'+u.id+':max','max','s')}<small class="pd">${u.d}</small></div>`}).join('')
+    :DB.pk==='e'?EVO.filter(v=>has(v.n+' '+SDS(v)+' '+v.req.map(r=>UPN[r]).join(' '))).map(v=>`<button type="button" class="db ev${EV[v.id]?' on':''}" data-a="ev:${v.id}"><b>${v.n}</b><em class="ds">${SDS(v)}</em><small>${v.req.map(r=>ic(r,'sm')+' '+UPN[r]).join(' + ')}</small></button>`).join('')
+    :MEGA.filter(m=>has(m.n+' '+SDS(m)+' '+m.req2.map(r=>EVN[r].n).join(' '))).map(m=>`<button type="button" class="db ev${EV[m.id]?' on':''}" data-a="ev:${m.id}"><b>${ic('mega','sm mg')} ${m.n}</b><em class="ds">${SDS(m)}</em><small>${m.req2.map(r=>EVN[r].n).join(' + ')}</small></button>`).join('');
+  const on={lvlock:DB.lvlock,wavelock:DB.wavelock,god:DB.god,frozen:DB.frozen,nospawn:DB.spawn===0,bloom:DB.bloom,info:DB.info,elite:DB.el};
   document.querySelectorAll('#dbg .tg').forEach(b=>b.classList.toggle('on',!!on[b.dataset.a]));
 }
 function dbgStats(){
-  $('dst').textContent=`${fps} img/s · ${({play:'en jeu',lvl:'choix',pause:'pause',title:'menu',over:'terminé',dying:'mort'})[st]}`;
-  if(DB.tab==='debug')$('dinfo').innerHTML=[['Ennemis',E.length],['Apparitions en cours',MK.length],['Tes balles',B.length],['Balles ennemies',EB.length],['Particules',FX.length],['Vague',wave],['Niveau',lvl],['Temps',mmss(time)],['PV',Math.ceil(P.hp)+' / '+P.mhp],['Dégâts de base',S.dmg.toFixed(1)],['Cadence',(1/S.rate).toFixed(1)+' tirs/s']].map(([k,v])=>`${k} : <b>${v}</b>`).join('<br>');
+  $('dst').textContent=`${fps} img/s · ${({play:'en jeu',lvl:'choix',pause:'pause',title:'menu',over:'terminé',dying:'mort'})[st]} · ² ou F2`;
+  if(DB.tab==='regl')$('dinfo').innerHTML=[['Ennemis',E.length],['Apparitions en cours',MK.length],['Tes balles',B.length],['Balles ennemies',EB.length],['Particules',FX.length],['Vague',wave],['Niveau',lvl],['Temps',mmss(time)],['PV',Math.ceil(P.hp)+' / '+P.mhp],['Dégâts de base',S.dmg.toFixed(1)],['Cadence',(1/S.rate).toFixed(1)+' tirs/s']].map(([k,v])=>`${k} : <b>${v}</b>`).join('<br>');
 }
 $('dbg').addEventListener('click',e=>{
-  const t=e.target.closest('[data-tab]');if(t){DB.tab=t.dataset.tab;dbgTabs();dbgList();return}
+  const t=e.target.closest('[data-tab]');if(t){DB.tab=t.dataset.tab;$('dbg').classList.remove('min');dbgTabs();dbgList();return}
+  const sb=e.target.closest('[data-s],[data-n],[data-w],[data-k],[data-sp]');
+  if(sb){const d=sb.dataset;if(d.s)DB.sel=d.s;if(d.n)DB.n=+d.n;if(d.w)DB.where=d.w;if(d.k){DB.pk=d.k;$('dq').value=''}if(d.sp){DB.speed=+d.sp;$('dsd').value=DB.speed;$('dsdo').textContent='×'+DB.speed}dbgList();return}
   const b=e.target.closest('[data-a]');if(!b)return;b.blur();const a=b.dataset.a;
   if(!FREE.includes(a)&&(st==='title'||st==='over'||st==='dying')){banner('LANCE UNE PARTIE','');return}
   if(a.startsWith('lv:')){const[,id,v]=a.split(':'),u=UP.find(x=>x.id===id);TK[id]=cl(v==='max'?u.max:(TK[id]||0)+(+v),0,u.max);if(!TK[id])delete TK[id];rebuild()}
   else if(a.startsWith('ev:')){const id=a.slice(3);if(EV[id])delete EV[id];else EV[id]=true;rebuild();if(EV[id])evoFx(EVN[id],id[0]==='m')}
-  else if(a.startsWith('sp:'))spawnNear(a.slice(3),a.slice(3)==='essaim'?12:5);
   else if(ACT[a])ACT[a]();
   dbgList();dbgStats();
 });
-$('dfe').addEventListener('input',dbgList);$('dfm').addEventListener('input',dbgList);
+$('dq').addEventListener('input',dbgList);
 $('dsp').addEventListener('input',e=>{DB.spawn=+e.target.value;$('dspo').textContent='×'+DB.spawn;dbgList()});
-$('dsd').addEventListener('input',e=>{DB.speed=+e.target.value;$('dsdo').textContent='×'+DB.speed});
+$('dsd').addEventListener('input',e=>{DB.speed=+e.target.value;$('dsdo').textContent='×'+DB.speed;dbgList()});
 $('dmu').addEventListener('input',e=>{DB.music=+e.target.value;$('dmuo').textContent=DB.music<0?'auto':DB.music});
 
 
@@ -1077,10 +1116,10 @@ function pickType(){
   const hk=1+HI()*.1,w=[['dard',5],['essaim',wave>=2?3:0],['tireur',wave>=2?1.6*hk:0],['brute',wave>=3?1.2*hk:0],['lance',wave>=4?1.4*hk:0],['kamikaze',wave>=3?1.1:0],['spectre',wave>=5?1*hk:0],['sentinelle',wave>=6?.9*hk:0],['nid',wave>=7?.45*hk:0],['gardien',wave>=9?.55*hk:0],['sniper',wave>=11?.7*hk:0]];
   let t=R()*w.reduce((s,x)=>s+x[1],0);for(const[k,v]of w){t-=v;if(t<0)return k}return'dard';
 }
-function spawnE(type,x,y,bk){
+function spawnE(type,x,y,bk,fe){
   const T=ET[type],hm=(type==='boss'?1+(wave/4-1)*.75:1+(wave-1)*.15)*Math.pow(1.12,HI());
   const e={id:++eid,type,x,y,vx:0,vy:0,r:T.r,hp:T.hp*hm,mhp:T.hp*hm,spd:T.spd*(1+Math.min(wave,30)*.02)*rnd(.9,1.1),fl:0,t:R()*9,cd:rnd(1.2,2.6),s:0,k:0,st:0,sp:0,a:R()*TAU,ax:1,ay:0,dh:-1,oc:0,tx:0,ty:0,steer:2,dead:false};
-  if(type!=='boss'&&wave>=8&&R()<Math.min(.35,(wave-7)*.025)){e.el=true;e.hp*=3;e.mhp*=3;e.r*=1.3;e.spd*=1.15}
+  if(type!=='boss'&&(fe||wave>=8&&R()<Math.min(.35,(wave-7)*.025))){e.el=true;e.hp*=3;e.mhp*=3;e.r*=1.3;e.spd*=1.15}
   if(type==='boss'){const K=BOSSK[bk||'mono'];e.bk=bk||'mono';e.hp*=K.hp;e.mhp*=K.hp;e.r=K.r}
   E.push(e);if(type==='boss'){boss=e;e.cd=2}return e;
 }
@@ -1321,7 +1360,7 @@ function update(dt){
       if(t==='essaim')for(let i=0;i<4;i++)MK.push({x:cl(p[0]+rnd(-40,40),20,WW-20),y:cl(p[1]+rnd(-40,40),20,WH-20),type:t,t:.6,m:.6});
       else MK.push({x:p[0],y:p[1],type:t,t:.6,m:.6})}
   }
-  for(const m of MK){m.t-=dt;if(m.t<=0){spawnE(m.type,m.x,m.y,m.bk);sparks(m.x,m.y,5,WHITE);RG.push({x:m.x,y:m.y,r:4,v:160,l:.2,m:.2,s:.4,c:WHITE});if(m.type==='boss'){shake=20;RG.push({x:m.x,y:m.y,r:20,v:900,l:.8,m:.8,s:2,c:RED})}}}
+  for(const m of MK){m.t-=dt;if(m.t<=0){spawnE(m.type,m.x,m.y,m.bk,m.el);sparks(m.x,m.y,5,WHITE);RG.push({x:m.x,y:m.y,r:4,v:160,l:.2,m:.2,s:.4,c:WHITE});if(m.type==='boss'){shake=20;RG.push({x:m.x,y:m.y,r:20,v:900,l:.8,m:.8,s:2,c:RED})}}}
   MK=MK.filter(m=>m.t>0);
   // balles joueur (test segment-cercle)
   for(const b of B){
