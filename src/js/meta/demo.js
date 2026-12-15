@@ -9,7 +9,9 @@ function demoDummies(n = 8) {
     e.demo = 1;
   }
 }
+let IDXS = 0; // position de défilement de l'index avant la démo
 function startDemo(kind, id) {
+  IDXS = $('mbody').scrollTop;
   DEMO = { kind, id, lv: 1 };
   MOD = {};
   DAILY = null;
@@ -103,4 +105,5 @@ function endDemo() {
   document.body.classList.remove('demo');
   $('demo').classList.remove('on');
   openMenu('index');
+  $('mbody').scrollTop = IDXS;
 }
