@@ -1,0 +1,58 @@
+/* VOICE: brutal, nocturne, club techno à 3 h du matin
+   IDEA: une arène de béton noir balayée de lasers rouges, qui pulse sur le kick
+   PICTURE: le jeu lui-même, plein écran, avec bloom et grille déformée par les explosions
+   COLOUR and TYPE: noir #07040a, bordeaux #6e0b1c, écarlate #ff2340, blanc os #f6f1ee ; Unbounded + Chakra Petch
+   LAYOUT: canvas plein écran, HUD aux coins, menus centrés en panneaux coupés */
+:root {
+  color-scheme: dark;
+  --bg: #07040a;
+  --ink: #f6f1ee;
+  --red: #ff2340;
+  --bx: #6e0b1c;
+  --dim: rgba(246, 241, 238, 0.55);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+  font:
+    16px/1.45 'Chakra Petch',
+    system-ui,
+    sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#cv {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,135 @@
+<!--@include head.html-->
+<style>
+<!--@include css/01-base.css-->
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<style>
+<!--@include css/02-hud.css-->
+</style>
+<div id="hud">
+  <div class="tl"><div id="hs">0</div><div id="hc"></div></div>
+  <div class="tc"><div id="hw">VAGUE 1</div><div class="wbar"><span class="f" id="wf"></span></div>
+    <div id="fps" hidden></div><div id="boss" hidden><span>MONOLITHE</span><div class="bbar"><span class="lag" id="bl"></span><span class="f" id="bf"></span></div></div></div>
+  <div class="tr"><div id="hb">RECORD 0</div><button class="mini" id="pbtn" type="button">PAUSE</button> <button class="mini snd" type="button">SON</button></div>
+  <div id="pw"></div>
+  <div class="bc"><div class="row"><span id="lv">NIV 1</span><span id="dsh" class="on">DASH PRÊT</span><span id="hpt">100 / 100</span></div>
+    <div class="hp"><span class="f" id="hpf"></span></div><div class="xp"><span class="f" id="xpf"></span></div></div>
+</div>
+<button id="mdash" type="button">DASH</button>
+<style>
+<!--@include css/03-over.css-->
+</style>
+<div id="gch"><canvas id="gcv"></canvas><div id="gcards"></div><div id="ghint">TOUCHE POUR CONTINUER</div></div>
+<div id="bld"><div class="bx"><b>Mon build</b><textarea id="bldt" readonly></textarea><div><button class="mini" id="bldc" type="button">COPIER</button> <button class="mini" id="bldx" type="button">FERMER</button></div><small id="bldm"></small></div></div><div id="demo"></div><div id="bint"></div><div id="tip"></div>
+<div id="dbg"></div>
+
+<style>
+<!--@include css/04-overlays.css-->
+</style>
+<div id="banner"><b id="bt"></b><span id="bs"></span></div>
+
+<style>
+<!--@include css/05-menus.css-->
+</style>
+<section id="title" class="ov on">
+  <div class="menu">
+    <div class="mtop"><span class="pts" id="mpts"></span><span class="chip" id="mcls"></span></div>
+    <h1 class="logo" data-t="ÉCARLATE" style="margin:0">ÉCARLATE</h1>
+    <p class="sub">Arène de survie à vagues. 82 pouvoirs, 60 évolutions, 30 méga-évolutions, 8 boss, 6 défis, 10 classes.</p>
+    <div class="mbtns">
+      <button class="btn alt" id="cont" type="button" hidden>CONTINUER<small id="contI"></small></button>
+      <button class="btn" id="play" type="button">NOUVELLE PARTIE</button>
+      <button class="btn alt" id="bmods" type="button">MODIFICATEURS</button>
+    </div>
+    <div class="mgrid">
+      <button class="mtile wide" type="button" data-m="defis"><i class="fa-solid fa-skull-crossbones"></i>Défis<small>Boss inédits, pouvoirs imposés</small></button>
+      <button class="mtile wide" type="button" data-m="jour"><i class="fa-solid fa-calendar-day"></i>Défi du jour<small id="jourI">Classe et modificateurs imposés</small></button>
+      <button class="mtile" type="button" data-m="classes"><i class="fa-solid fa-user-astronaut"></i>Classes</button>
+      <button class="mtile" type="button" data-m="skins"><i class="fa-solid fa-palette"></i>Skins</button>
+      <button class="mtile" type="button" data-m="gacha"><i class="fa-solid fa-dice-d20"></i>Invocation</button>
+      <button class="mtile" type="button" data-m="quetes"><i class="fa-solid fa-scroll"></i>Quêtes<span class="badge" id="bq" hidden></span></button>
+      <button class="mtile" type="button" data-m="succes"><i class="fa-solid fa-trophy"></i>Succès<span class="badge" id="ba" hidden></span></button>
+      <button class="mtile" type="button" data-m="index"><i class="fa-solid fa-book"></i>Index</button>
+      <button class="mtile" type="button" data-m="stats"><i class="fa-solid fa-chart-simple"></i>Statistiques</button>
+      <button class="mtile" type="button" data-m="options"><i class="fa-solid fa-gear"></i>Options</button>
+      <button class="mtile" type="button" data-m="aide"><i class="fa-solid fa-gamepad"></i>Comment jouer</button>
+    </div>
+    <div class="rec" id="trec"></div><div id="ver">v2.5</div>
+  </div>
+</section>
+<section id="menu" class="ov">
+  <div class="mp"><header><button class="mini" id="mback" type="button">← RETOUR</button><span id="mtitle"></span><span class="pts" id="mpts2"></span></header><div id="mbody"></div></div>
+</section>
+
+<style>
+<!--@include css/06-levelup.css-->
+</style>
+<section id="lvl" class="ov">
+  <div style="width:100%"><div id="lvt">NIVEAU 2</div><div class="lsub">Choisis une amélioration <span class="only-d" style="display:inline">· touches 1, 2, 3</span></div><div id="cards"></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn alt" id="rrb" type="button">RELANCER</button><button class="btn alt" id="banb" type="button">BANNIR</button></div></div>
+</section>
+
+<style>
+<!--@include css/07-screens.css-->
+</style>
+<section id="pause" class="ov">
+  <div><div class="ptitle">PAUSE</div><p class="sub">Touche P ou Échap pour reprendre.</p><div id="pl"></div>
+  <button class="btn" id="resume" type="button">REPRENDRE</button><br><button class="mini snd" type="button" style="margin-top:18px">SON</button> <button class="mini" id="pbuild" type="button" style="margin-top:18px">MON BUILD</button> <button class="mini" id="padm" type="button" style="margin-top:18px">PANNEAU ADMIN</button><br><button class="mini" id="pquit" type="button" style="margin-top:12px">SAUVER ET QUITTER</button> <button class="mini" id="pgive" type="button" style="margin-top:12px">ABANDONNER</button></div>
+</section>
+<section id="over" class="ov">
+  <div style="width:100%"><div class="ptitle" id="otitle">ÉTEINT</div>
+  <div id="ostats"></div><div id="odmg"></div><div id="orec" hidden>NOUVEAU RECORD</div><div id="oearn"></div>
+  <div class="mbtns"><button class="btn" id="again" type="button">REJOUER</button><button class="btn alt" id="omenu" type="button">MENU</button></div><p class="sub only-d">Entrée pour rejouer</p></div>
+</section>
+
+<script>
+{
+<!--@include-test js/test-hook.js-->
+<!--@include js/core/setup.js-->
+<!--@include js/core/audio.js-->
+<!--@include js/core/input.js-->
+<!--@include js/content/enemies-powers.js-->
+<!--@include js/content/evos.js-->
+<!--@include js/engine/evo-helpers.js-->
+<!--@include js/engine/fx-helpers.js-->
+<!--@include js/content/evo-signatures.js-->
+<!--@include js/content/megas.js-->
+<!--@include js/engine/mega-engine.js-->
+<!--@include js/engine/procs.js-->
+<!--@include js/render/vfx.js-->
+<!--@include js/core/state.js-->
+<!--@include js/content/bosses.js-->
+<!--@include js/engine/boss-ai.js-->
+<!--@include js/render/boss-draw.js-->
+<!--@include js/content/skins.js-->
+<!--@include js/meta/gacha.js-->
+<!--@include js/render/ship.js-->
+<!--@include js/content/classes.js-->
+<!--@include js/content/achievements.js-->
+<!--@include js/meta/profile-quests.js-->
+<!--@include js/core/save.js-->
+<!--@include js/meta/menus.js-->
+<!--@include js/meta/android.js-->
+<!--@include js/core/flow.js-->
+<!--@include js/ui/levelup.js-->
+<!--@include js/ui/build-summary.js-->
+<!--@include js/ui/buttons.js-->
+<!--@include js/meta/modes.js-->
+<!--@include js/meta/events-tutorial.js-->
+<!--@include js/meta/demo.js-->
+<!--@include js/content/defis.js-->
+<!--@include js/meta/admin.js-->
+<!--@include js/engine/mechanics.js-->
+<!--@include js/engine/combat.js-->
+<!--@include js/engine/boss-runtime.js-->
+<!--@include js/engine/update.js-->
+<!--@include js/render/render.js-->
+<!--@include js/ui/hud.js-->
+<!--@include js/core/loop.js-->
+}
+</script>
+<!--@include-pwa pwa-sw.html-->
+</body>
+</html>

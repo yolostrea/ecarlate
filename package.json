@@ -1,1 +1,23 @@
-{"name":"ecarlate","private":true,"version":"2.0.0","dependencies":{"@capacitor/android":"^6.2.0","@capacitor/app":"^6.0.2","@capacitor/cli":"^6.2.0","@capacitor/core":"^6.2.0","@capacitor/status-bar":"^6.0.2"}}
+{
+  "name": "ecarlate",
+  "private": true,
+  "version": "2.5.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs && node build.mjs --pwa",
+    "format": "prettier --write \"src/**/*.{js,css}\"",
+    "test": "node build.mjs --test && node tests/data.mjs && node tests/smoke.mjs",
+    "release": "npm run build && cp dist/pwa/index.html index.html"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/status-bar": "^6.0.2"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "prettier": "^3.3.3"
+  }
+}

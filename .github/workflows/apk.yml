@@ -1,4 +1,4 @@
-name: APK Android
+name: Tests et APK Android
 on:
   push:
     branches: [main]
@@ -13,6 +13,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Dépendances
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Tests (données + chaque méga, évo, boss, classe, défi, gacha)
+        run: npm test
+      - name: Build et vérification que index.html est à jour
+        run: |
+          npm run build
+          cmp dist/pwa/index.html index.html || (echo "index.html n'est pas à jour : lance npm run release" && exit 1)
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -23,7 +33,6 @@ jobs:
           cp -r index.html manifest.json sw.js icon-192.png icon-512.png vendor www/
       - name: Projet Android (Capacitor)
         run: |
-          npm install
           npx cap add android
           npx cap sync android
       - name: Icônes et plein écran
